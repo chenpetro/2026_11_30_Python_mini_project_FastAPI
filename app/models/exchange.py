@@ -10,7 +10,8 @@ class Exchange(Base):
     owner_id: Mapped[int] = mapped_column(ForeignKey("user.id"), nullable=False)
     borrower_id: Mapped[int] = mapped_column(ForeignKey("user.id"), nullable=False)
     loot_id: Mapped[int] = mapped_column(ForeignKey("loot.id"), nullable=False)
+
     owner: Mapped["User"] = relationship("User", back_populates="exchanges_give", foreign_keys=[owner_id])
     borrower: Mapped["User"] = relationship("User", back_populates="exchanges_get", foreign_keys=[borrower_id])
-    loot: Mapped["Loot"] = relationship("Loot", back_populates="exchanges")
+    loot: Mapped["Loot"] = relationship(foreign_keys=[loot_id], back_populates="exchanges")
 

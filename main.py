@@ -1,3 +1,18 @@
+from fastapi import FastAPI
+from app.routers import user, loot, exchange
+from app.database import init_db
+
+init_db()
+
+app = FastAPI()
+
+app.include_router(user.router)
+app.include_router(loot.router)
+app.include_router(exchange.router)
+
+@app.get("/")
+def main_page():
+    return {"message": "'/' works!"}
 
 
 # models:

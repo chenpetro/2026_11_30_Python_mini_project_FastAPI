@@ -12,7 +12,7 @@ class LootQuality(str, enum.Enum):
     WARN = "Worn"
     DAMAGED = "Damaged"
 
-class LotCategory(str, enum.Enum):
+class LootCategory(str, enum.Enum):
     VIDEO_GAME = "Game"
     BOOK = "Book"
     COMICS = "Comics"
@@ -24,9 +24,10 @@ class Loot(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(100), nullable=False)
     quality: Mapped[LootQuality] = mapped_column(enum.Enum(LootQuality), nullable=False)
-    category: Mapped[LotCategory] = mapped_column(enum.Enum(LotCategory), nullable=False)
-    owner_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False)
-    borrower_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=True)
-    owner: Mapped["User"] = relationship("User", back_populates="loot_owned", foreign_keys=[owner_id])
-    borrower: Mapped["User"] = relationship("User", back_populates="loot_borrowed", foreign_keys=[borrower_id])
-    exchanges: Mapped[list["Exchange"]] = relationship("Exchange", back_populates="loot")
+    category: Mapped[LootCategory] = mapped_column(enum.Enum(LootCategory), nullable=False)
+    owner_id: Mapped[int] = mapped_column(ForeignKey("user.id"), nullable=False)
+    borrower_id: Mapped[int] = mapped_column(ForeignKey("user.id"), nullable=True)
+
+    owner: Mapped["User"] = relationship(foreign_keys=[owner_id], back_populates="loot_owned")
+    borrower: Mapped["User | None"] = relationship(foreign_keys=[borrower_id], back_populates="loot_borrowed")
+    exchanges: Mapped[list["Exchange"]] = relationship(foreign_keys=[Exchange.loot_id], back_populates="loot")
