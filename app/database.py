@@ -1,4 +1,5 @@
 from sqlalchemy import select, create_engine
+from sqlalchemy.orm import sessionmaker, DeclarativeBase, Session
 
 SQLALCHEMY_URL = "sqlite:///project.db"
 engine = create_engine(SQLALCHEMY_URL, echo=False, connect_args={"check_same_thread": False})
@@ -17,4 +18,3 @@ def get_db():
 def init_db():
     from app.models import user, loot, exchange 
     Base.metadata.create_all(bind=engine)
-from sqlalchemy.orm import sessionmaker, DeclarativeBase, Session

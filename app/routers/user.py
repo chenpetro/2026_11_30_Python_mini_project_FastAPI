@@ -3,7 +3,7 @@ from app.database import get_db
 from sqlalchemy.orm import Session
 from sqlalchemy import select
 from app.models.user import User
-from app.schemas.user import UserCreate
+from app.schemas.user import UserCreate, UserResponse
 
 
 router = APIRouter(prefix="/user", tags=["user"])

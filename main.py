@@ -1,8 +1,13 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.responses import HTMLResponse
+from fastapi.templating import Jinja2Templates
 from app.routers import user, loot, exchange
 from app.database import init_db
 
+
 init_db()
+
+templates = Jinja2Templates(directory="templates")
 
 app = FastAPI()
 
@@ -14,6 +19,12 @@ app.include_router(exchange.router)
 def main_page():
     return {"message": "'/' works!"}
 
+@app.get("/info")
+def info(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name = "s.html"
+    )
 
 # models:
 
