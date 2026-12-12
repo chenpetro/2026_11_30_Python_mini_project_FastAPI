@@ -11,7 +11,7 @@ class User(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(50), nullable=False)
     age: Mapped[int] = mapped_column(nullable=False)
-    email: Mapped[str] = mapped_column(String(100), unique=True, nullable=False)
+    email: Mapped[str | None] = mapped_column(String(100), unique=True, nullable=True)
 
     loot_owned: Mapped[list["Loot"]] = relationship("Loot", back_populates="owner", foreign_keys="[Loot.owner_id]")
     loot_borrowed: Mapped[list["Loot"]] = relationship("Loot", back_populates="borrower", foreign_keys="[Loot.borrower_id]")

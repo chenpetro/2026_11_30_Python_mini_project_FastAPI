@@ -12,16 +12,9 @@ templates = Jinja2Templates(directory="templates")
 app = FastAPI()
 
 app.include_router(user.router)
+app.include_router(user.router, prefix="/user")
 app.include_router(loot.router)
 app.include_router(exchange.router)
-
-@app.get("/health")
-def health_check():
-    return {"message": "'/user' works"}
-
-@app.get("/")
-def main_page():
-    return {"message": "'/' works!"}
 
 @app.get("/info")
 def info(request: Request):

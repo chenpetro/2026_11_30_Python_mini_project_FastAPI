@@ -6,11 +6,11 @@ from app.models.user import User
 from app.schemas.user import UserCreate, UserResponse
 
 
-router = APIRouter(prefix="/user", tags=["user"])
+router = APIRouter(tags=["user"])
 
 @router.get("/health")
 def user_check():
-    return {"message": "'/health' works!"}
+    return {"message": "'/user' works"}
 
 #get all users from the db
 @router.get("/")
@@ -18,7 +18,7 @@ def get_users(db: Session = Depends(get_db)):
     return db.scalars(select(User)).all()
 
 #get user by id
-@router.get("/{user_id}")
+@router.get("/{user_id}", response_model=UserResponse, response_model_exclude_none=True)
 def get_user_by_id(user_id: int, db: Session = Depends(get_db)):
     user = db.get(User, user_id)
     if not user:
@@ -26,7 +26,7 @@ def get_user_by_id(user_id: int, db: Session = Depends(get_db)):
     return user
 
 #create new user
-@router.post("/", response_model=UserResponse)
+@router.post("/", response_model=UserResponse, response_model_exclude_none=True)
 def create_user(user: UserCreate, db: Session = Depends(get_db)):
     username_taken = db.scalars(select(User).where(User.name == user.name)).first()
     if username_taken:
