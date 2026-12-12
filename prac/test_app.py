@@ -1,5 +1,5 @@
 from fastapi.testclient import TestClient
-from app_ import app
+from prac.app_ import app
 import pytest
 
 

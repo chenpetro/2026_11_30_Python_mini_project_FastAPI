@@ -2,7 +2,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 from app.routers import user, loot, exchange
-from app.database import init_db
+from app.database import init_db, Base
 
 
 init_db()
@@ -14,6 +14,10 @@ app = FastAPI()
 app.include_router(user.router)
 app.include_router(loot.router)
 app.include_router(exchange.router)
+
+@app.get("/health")
+def health_check():
+    return {"message": "'/user' works"}
 
 @app.get("/")
 def main_page():
